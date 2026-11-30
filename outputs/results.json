@@ -1,0 +1,200 @@
+{
+  "dataset": {
+    "source": "IBM Telco Customer Churn (public sample)",
+    "rows": 7043,
+    "churn_rate": 0.2654,
+    "split": {
+      "train": 4225,
+      "calibration": 1409,
+      "test": 1409
+    }
+  },
+  "models": [
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.8324,
+      "pr_auc": 0.6221,
+      "brier": 0.1415,
+      "mean_predicted": 0.2698,
+      "actual_rate": 0.2654,
+      "expected_over_actual": 1.0163
+    },
+    {
+      "model": "XGBoost (raw)",
+      "roc_auc": 0.8374,
+      "pr_auc": 0.6456,
+      "brier": 0.1388,
+      "mean_predicted": 0.2675,
+      "actual_rate": 0.2654,
+      "expected_over_actual": 1.0077
+    },
+    {
+      "model": "XGBoost + isotonic",
+      "roc_auc": 0.8303,
+      "pr_auc": 0.5869,
+      "brier": 0.1425,
+      "mean_predicted": 0.2546,
+      "actual_rate": 0.2654,
+      "expected_over_actual": 0.959
+    }
+  ],
+  "calibration_raw_deciles": [
+    {
+      "predicted": 0.016200000420212746,
+      "actual": 0.0213,
+      "n": 141
+    },
+    {
+      "predicted": 0.02889999933540821,
+      "actual": 0.0071,
+      "n": 141
+    },
+    {
+      "predicted": 0.05130000039935112,
+      "actual": 0.0709,
+      "n": 141
+    },
+    {
+      "predicted": 0.08810000121593475,
+      "actual": 0.078,
+      "n": 141
+    },
+    {
+      "predicted": 0.14669999480247498,
+      "actual": 0.1702,
+      "n": 141
+    },
+    {
+      "predicted": 0.2354000061750412,
+      "actual": 0.2071,
+      "n": 140
+    },
+    {
+      "predicted": 0.3402000069618225,
+      "actual": 0.383,
+      "n": 141
+    },
+    {
+      "predicted": 0.44850000739097595,
+      "actual": 0.4113,
+      "n": 141
+    },
+    {
+      "predicted": 0.5738000273704529,
+      "actual": 0.5603,
+      "n": 141
+    },
+    {
+      "predicted": 0.7454000115394592,
+      "actual": 0.7447,
+      "n": 141
+    }
+  ],
+  "calibration_isotonic_deciles": [
+    {
+      "predicted": 0.015699999406933784,
+      "actual": 0.034,
+      "n": 441
+    },
+    {
+      "predicted": 0.09560000151395798,
+      "actual": 0.0974,
+      "n": 154
+    },
+    {
+      "predicted": 0.15649999678134918,
+      "actual": 0.1712,
+      "n": 146
+    },
+    {
+      "predicted": 0.163100004196167,
+      "actual": 0.2115,
+      "n": 104
+    },
+    {
+      "predicted": 0.29739999771118164,
+      "actual": 0.4038,
+      "n": 156
+    },
+    {
+      "predicted": 0.5052000284194946,
+      "actual": 0.4624,
+      "n": 186
+    },
+    {
+      "predicted": 0.6753000020980835,
+      "actual": 0.6742,
+      "n": 178
+    },
+    {
+      "predicted": 0.8324999809265137,
+      "actual": 0.6364,
+      "n": 44
+    }
+  ],
+  "business_assumptions": {
+    "contribution_margin": 0.3,
+    "horizon_months": 12,
+    "contact_cost_usd": 25.0,
+    "retention_uplift": 0.3
+  },
+  "campaign_strategies": {
+    "contact everyone": {
+      "contacted": 1409,
+      "net": -5113.94,
+      "saved_margin": 30111.06,
+      "cost": 35225.0,
+      "precision": 0.2654,
+      "recall": 1.0
+    },
+    "threshold 0.5": {
+      "contacted": 293,
+      "net": 8875.79,
+      "saved_margin": 16200.79,
+      "cost": 7325.0,
+      "precision": 0.6416,
+      "recall": 0.5027
+    },
+    "top 20% by probability": {
+      "contacted": 282,
+      "net": 8663.52,
+      "saved_margin": 15713.52,
+      "cost": 7050.0,
+      "precision": 0.6525,
+      "recall": 0.492
+    },
+    "expected value > 0": {
+      "contacted": 478,
+      "net": 11453.83,
+      "saved_margin": 23403.83,
+      "cost": 11950.0,
+      "precision": 0.5356,
+      "recall": 0.6845
+    },
+    "best global threshold (0.33)": {
+      "contacted": 505,
+      "net": 10656.07,
+      "saved_margin": 23281.07,
+      "cost": 12625.0,
+      "precision": 0.5485,
+      "recall": 0.7406
+    }
+  },
+  "best_global_threshold": 0.33,
+  "final_model": "XGBoost (raw, already calibrated)",
+  "calibration_decision": {
+    "holdout_brier_raw": 0.1234,
+    "holdout_brier_isotonic": 0.1241,
+    "isotonic_applied": false
+  },
+  "top200_comparison": {
+    "ranked_by_expected_value": {
+      "margin_at_risk_covered": 63791.82,
+      "true_churners_in_list": 134
+    },
+    "ranked_by_probability": {
+      "margin_at_risk_covered": 56650.32,
+      "true_churners_in_list": 133
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "Contract_Month-to-month",
+    "mean_abs_shap": 0.53815,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "tenure",
+    "mean_abs_shap": 0.40312,
+    "direction": "lowers churn risk"
+  },
+  {
+    "feature": "MonthlyCharges",
+    "mean_abs_shap": 0.25586,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "OnlineSecurity_No",
+    "mean_abs_shap": 0.23559,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "InternetService_Fiber optic",
+    "mean_abs_shap": 0.21961,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "TechSupport_No",
+    "mean_abs_shap": 0.1889,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "Contract_Two year",
+    "mean_abs_shap": 0.15787,
+    "direction": "lowers churn risk"
+  },
+  {
+    "feature": "PaymentMethod_Electronic check",
+    "mean_abs_shap": 0.14311,
+    "direction": "raises churn risk"
+  },
+  {
+    "feature": "TotalCharges",
+    "mean_abs_shap": 0.13628,
+    "direction": "lowers churn risk"
+  },
+  {
+    "feature": "MultipleLines_No",
+    "mean_abs_shap": 0.09693,
+    "direction": "lowers churn risk"
+  },
+  {
+    "feature": "PaperlessBilling_No",
+    "mean_abs_shap": 0.09439,
+    "direction": "lowers churn risk"
+  },
+  {
+    "feature": "OnlineBackup_No",
+    "mean_abs_shap": 0.08883,
+    "direction": "raises churn risk"
+  }
+]
